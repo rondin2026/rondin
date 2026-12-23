@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base href="/rondin/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rondin vigila la red de tu casa.">
+  <meta name="theme-color" content="#0B0D14">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Rondin">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>Rondin</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { background: #0B0D14; height: 100%; margin: 0; }
+    #cargando { position: fixed; inset: 0; display: flex; align-items: center;
+      justify-content: center; text-align: center; padding: 24px; color: #9aa8a4;
+      font: 18px system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <div id="cargando" role="status">Abriendo Rondin...</div>
+  <script>
+    addEventListener("flutter-first-frame", () => document.getElementById("cargando").remove());
+    // Los navegadores muy antiguos no pueden: mejor decirlo que dejarlo en blanco.
+    setTimeout(() => {
+      const c = document.getElementById("cargando");
+      if (c) c.textContent = "Está tardando mucho. Vuelve a cargar la página. " +
+        "Si sigue igual, actualiza el navegador o prueba con otro.";
+    }, 40000);
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
